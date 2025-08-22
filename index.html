@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content="A responsive todo list application with filtering and local storage"
+        />
+        <meta name="theme-color" content="#1d3557" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <title>Todo List - Organize Your Tasks</title>
+
+        <link
+            rel="preload"
+            href="./css/style.css"
+            as="style"
+            onload="this.onload=null;this.rel='stylesheet'"
+        />
+        <noscript><link rel="stylesheet" href="./css/style.css" /></noscript>
+
+        <link rel="dns-prefetch" href="//fonts.googleapis.com" />
+    </head>
+    <body>
+        <main class="todo-container" role="main" aria-labelledby="main-title">
+            <header class="todo-header">
+                <h1 class="todo-title" id="main-title">Todo List</h1>
+
+                <form
+                    class="input-section"
+                    id="todoForm"
+                    aria-label="Add new todo"
+                >
+                    <label for="todoInput" class="sr-only"
+                        >Todo task description</label
+                    >
+                    <input
+                        type="text"
+                        class="todo-input"
+                        placeholder="Add a todo..."
+                        id="todoInput"
+                        aria-describedby="todo-help"
+                        required
+                        autocomplete="off"
+                        maxlength="200"
+                    />
+
+                    <label for="dateInput" class="sr-only">Due date</label>
+                    <input
+                        type="date"
+                        class="date-input"
+                        id="dateInput"
+                        aria-label="Select due date"
+                    />
+
+                    <button
+                        type="submit"
+                        class="add-btn"
+                        id="addBtn"
+                        aria-label="Add todo task"
+                    >
+                        <span aria-hidden="true">+</span>
+                    </button>
+                </form>
+                <div id="todo-help" class="sr-only">
+                    Enter a task description and optionally select a due date
+                </div>
+            </header>
+
+            <nav class="filter-section" aria-label="Filter and manage tasks">
+                <div class="filter-left">
+                    <span class="filter-label" id="filter-label">Filter</span>
+                    <div
+                        class="filter-buttons"
+                        role="group"
+                        aria-labelledby="filter-label"
+                    >
+                        <button
+                            class="filter-btn active"
+                            data-filter="all"
+                            aria-pressed="true"
+                            type="button"
+                        >
+                            All
+                        </button>
+                        <button
+                            class="filter-btn"
+                            data-filter="pending"
+                            aria-pressed="false"
+                            type="button"
+                        >
+                            Pending
+                        </button>
+                        <button
+                            class="filter-btn"
+                            data-filter="completed"
+                            aria-pressed="false"
+                            type="button"
+                        >
+                            Completed
+                        </button>
+                    </div>
+                </div>
+                <button
+                    class="delete-all-btn"
+                    id="deleteAllBtn"
+                    type="button"
+                    aria-label="Delete all tasks"
+                >
+                    Delete All
+                </button>
+            </nav>
+
+            <section
+                class="table-container"
+                aria-label="Todo list"
+                role="region"
+            >
+                <table
+                    class="todo-table"
+                    id="todoTable"
+                    role="table"
+                    aria-label="Tasks table"
+                >
+                    <thead>
+                        <tr>
+                            <th scope="col" id="task-header">Task</th>
+                            <th scope="col" id="date-header">Due Date</th>
+                            <th scope="col" id="status-header">Status</th>
+                            <th scope="col" id="actions-header">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody
+                        id="todoList"
+                        aria-live="polite"
+                        aria-relevant="additions removals"
+                    >
+                        <!-- Todos will be inserted here -->
+                    </tbody>
+                </table>
+                <div
+                    class="empty-state"
+                    id="emptyState"
+                    style="display: none"
+                    role="status"
+                    aria-live="polite"
+                >
+                    No task found
+                </div>
+            </section>
+        </main>
+
+        <style>
+            .sr-only {
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                padding: 0;
+                margin: -1px;
+                overflow: hidden;
+                clip: rect(0, 0, 0, 0);
+                white-space: nowrap;
+                border: 0;
+            }
+        </style>
+
+        <script src="./js/script.js" defer></script>
+    </body>
+</html>
